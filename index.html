@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOOM FIT | 会員ページ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+  :root {
+    --primary: #C4917B;
+    --primary-light: #E8CFC4;
+    --primary-dark: #A6725C;
+    --accent: #8B6F5E;
+    --bg: #FDF8F5;
+    --bg-card: #FFFFFF;
+    --text: #4A3728;
+    --text-light: #8C7B6F;
+    --border: #EDE4DE;
+    --success: #7BA68A;
+    --danger: #C47B7B;
+    --gold: #C4A265;
+    --shadow: 0 4px 24px rgba(74, 55, 40, 0.08);
+    --shadow-lg: 0 8px 40px rgba(74, 55, 40, 0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ========== ヘッダー ========== */
+  .header {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FDF8F5 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(196, 145, 123, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(196, 145, 123, 0.4);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary-light);
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-light);
+    padding: 0.5rem 1rem;
+  }
+
+  .btn-ghost:hover {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+  }
+
+  .btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .btn-lg {
+    padding: 0.9rem 2.5rem;
+    font-size: 1rem;
+  }
+
+  /* ========== 画面切替 ========== */
+  .screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== ログイン画面 ========== */
+  .login-screen {
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(232, 207, 196, 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(196, 162, 101, 0.1) 0%, transparent 50%),
+      var(--bg);
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .login-brand {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .login-brand .logo-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+  }
+
+  .login-brand h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 0.2em;
+  }
+
+  .login-brand p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .login-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+
+  .login-tabs {
+    display: flex;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    margin-bottom: 2rem;
+  }
+
+  .login-tab {
+    flex: 1;
+    padding: 0.7rem;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .login-tab.active {
+    background: white;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: var(--transition);
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(196, 145, 123, 0.1);
+  }
+
+  .form-input::placeholder {
+    color: #C4B8B0;
+  }
+
+  .form-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: var(--transition);
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238C7B6F' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+
+  .form-select:focus {
+    border-color: var(--primary);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(196, 145, 123, 0.1);
+  }
+
+  .login-card .btn-primary {
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+  }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  .error-msg {
+    background: #FEF2F2;
+    color: var(--danger);
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    display: none;
+    border: 1px solid #FECACA;
+  }
+
+  .error-msg.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .success-msg {
+    background: #F0FDF4;
+    color: var(--success);
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    display: none;
+    border: 1px solid #BBF7D0;
+  }
+
+  .success-msg.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* ========== ダッシュボード ========== */
+  .dashboard {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--accent) 100%);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .welcome-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .welcome-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .welcome-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .welcome-banner p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .welcome-banner .welcome-date {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========== カード ========== */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ========== 会員情報 ========== */
+  .member-info {
+    margin-bottom: 2rem;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .info-item {
+    padding: 1rem;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+  }
+
+  .info-item .label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  .info-item .value {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* ========== プランバッジ ========== */
+  .plan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .plan-standard {
+    background: linear-gradient(135deg, var(--primary-light), #F5E6DD);
+    color: var(--primary-dark);
+  }
+
+  .plan-premium {
+    background: linear-gradient(135deg, #F5E6C8, #EBD5A8);
+    color: #8B6914;
+  }
+
+  .plan-vip {
+    background: linear-gradient(135deg, #E8D5F5, #D5BEE8);
+    color: #6B2FA0;
+  }
+
+  /* ========== トレーニング ========== */
+  .training-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .training-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+
+  .training-item:hover {
+    transform: translateX(4px);
+  }
+
+  .training-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .training-icon.strength { background: #FDEEE8; }
+  .training-icon.cardio { background: #E8F4FD; }
+  .training-icon.yoga { background: #F0E8FD; }
+  .training-icon.stretch { background: #E8FDF0; }
+  .training-icon.pilates { background: #FDF0E8; }
+
+  .training-detail {
+    flex: 1;
+  }
+
+  .training-detail h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+  }
+
+  .training-detail p {
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  .training-meta {
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+
+  .training-meta .duration {
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 0.85rem;
+  }
+
+  /* ========== プラン詳細 ========== */
+  .plan-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .plan-card .plan-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .plan-card .plan-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1rem 0;
+  }
+
+  .plan-card .plan-price span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-light);
+  }
+
+  .plan-features {
+    list-style: none;
+    text-align: left;
+    margin-top: 1.5rem;
+  }
+
+  .plan-features li {
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .plan-features li:last-child {
+    border-bottom: none;
+  }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--success);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* ========== フォトギャラリー ========== */
+  .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .photo-item {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-item:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-item .photo-date {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.5rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    color: white;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .photo-placeholder {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .photo-placeholder .icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ========== アップロード ========== */
+  .upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg);
+  }
+
+  .upload-area:hover {
+    border-color: var(--primary);
+    background: #FDF8F5;
+  }
+
+  .upload-area .icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .upload-area p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .upload-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .upload-preview-item {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .upload-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .upload-preview-item .remove-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    background: rgba(196, 123, 123, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ========== モーダル ========== */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(74, 55, 40, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius);
+    max-width: 500px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s ease;
+  }
+
+  .modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--bg);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    transition: var(--transition);
+  }
+
+  .modal-close:hover {
+    background: var(--danger);
+    color: white;
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+  }
+
+  .modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  /* ========== ナビタブ ========== */
+  .dash-tabs {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+
+  .dash-tab {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dash-tab.active {
+    background: white;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .dash-tab:hover:not(.active) {
+    color: var(--primary-dark);
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  /* ========== ライトボックス ========== */
+  .lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+
+  .lightbox.active {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+  }
+
+  /* ========== レスポンシブ ========== */
+  @media (max-width: 640px) {
+    .header {
+      padding: 0 1rem;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+    }
+
+    .dashboard {
+      padding: 1rem;
+    }
+
+    .welcome-banner {
+      padding: 1.5rem;
+    }
+
+    .welcome-banner h2 {
+      font-size: 1.3rem;
+    }
+
+    .login-card {
+      padding: 1.5rem;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .photo-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ========== スクロールバー ========== */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary-light);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+
+  .hidden { display: none !important; }
+
+  /* ========== 新規登録フォーム追加スタイル ========== */
+  .register-form .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 480px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: var(--transition);
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(196, 145, 123, 0.1);
+  }
+
+  /* next session */
+  .next-session {
+    background: linear-gradient(135deg, #FDF8F5 0%, #F5E6DD 100%);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .next-session-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .next-session-info h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+
+  .next-session-info p {
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .stats-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .stat-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .stat-card .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== ヘッダー ==================== -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">🌸</div>
+    BLOOM FIT
+  </div>
+  <nav class="header-nav">
+    <span id="headerUserName" class="hidden" style="font-size:0.85rem; color:var(--text-light);"></span>
+    <button id="logoutBtn" class="btn btn-ghost btn-sm hidden" onclick="logout()">ログアウト</button>
+  </nav>
+</header>
+
+<!-- ==================== ログイン画面 ==================== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-screen">
+    <div class="login-container">
+      <div class="login-brand">
+        <div class="logo-icon">🌸</div>
+        <h1>BLOOM FIT</h1>
+        <p>あなたらしい美しさを、咲かせよう</p>
+      </div>
+
+      <div class="login-card">
+        <div class="login-tabs">
+          <button class="login-tab active" onclick="switchLoginTab('login')">ログイン</button>
+          <button class="login-tab" onclick="switchLoginTab('register')">新規登録</button>
+        </div>
+
+        <!-- ログインフォーム -->
+        <div id="loginForm">
+          <div id="loginError" class="error-msg">IDまたはパスワードが正しくありません</div>
+          <div class="form-group">
+            <label class="form-label">会員ID</label>
+            <input type="text" id="loginId" class="form-input" placeholder="例: BF001">
+          </div>
+          <div class="form-group">
+            <label class="form-label">パスワード</label>
+            <input type="password" id="loginPass" class="form-input" placeholder="パスワードを入力">
+          </div>
+          <button class="btn btn-primary" onclick="doLogin()">ログイン</button>
+          <div class="login-footer">
+            <p style="margin-top:1rem; font-size:0.75rem; color:var(--text-light);">
+              デモ用アカウント:<br>
+              ID: <strong>BF001</strong> / Pass: <strong>bloom2024</strong><br>
+              ID: <strong>BF002</strong> / Pass: <strong>sakura2024</strong><br>
+              ID: <strong>BF003</strong> / Pass: <strong>hinata2024</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- 新規登録フォーム -->
+        <div id="registerForm" class="hidden register-form">
+          <div id="registerError" class="error-msg"></div>
+          <div id="registerSuccess" class="success-msg"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">お名前（姓）</label>
+              <input type="text" id="regLastName" class="form-input" placeholder="山田">
+            </div>
+            <div class="form-group">
+              <label class="form-label">お名前（名）</label>
+              <input type="text" id="regFirstName" class="form-input" placeholder="花子">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">メールアドレス</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="example@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">電話番号</label>
+            <input type="tel" id="regPhone" class="form-input" placeholder="090-1234-5678">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ご希望のコース</label>
+            <select id="regCourse" class="form-select">
+              <option value="">選択してください</option>
+              <option value="beauty_basic">ビューティーベーシック</option>
+              <option value="body_make">ボディメイクコース</option>
+              <option value="bridal">ブライダルコース</option>
+              <option value="postnatal">産後ケアコース</option>
+              <option value="anti_aging">アンチエイジングコース</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ご希望のプラン</label>
+            <select id="regPlan" class="form-select">
+              <option value="">選択してください</option>
+              <option value="standard">スタンダード（月4回）</option>
+              <option value="premium">プレミアム（月8回）</option>
+              <option value="vip">VIPプラン（通い放題）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">プロフィール画像</label>
+            <div class="upload-area" onclick="document.getElementById('regPhoto').click()">
+              <div class="icon">📷</div>
+              <p>クリックして画像を選択</p>
+            </div>
+            <input type="file" id="regPhoto" class="hidden" accept="image/*" multiple onchange="handleRegUpload(event)">
+            <div id="regPhotoPreview" class="upload-preview"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">その他ご要望</label>
+            <textarea id="regNote" class="textarea" placeholder="気になる部位やご要望をお聞かせください"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="doRegister()">登録する（デモ）</button>
+          <div class="login-footer">
+            <p>※ デモのため、登録データはブラウザ内(localStorage)に保存されます</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ダッシュボード ==================== -->
+<div id="dashboardScreen" class="screen">
+  <div class="dashboard">
+
+    <!-- ウェルカムバナー -->
+    <div class="welcome-banner">
+      <h2 id="welcomeName">Welcome, 花子さん</h2>
+      <p>今日も素敵なトレーニング日和ですね 🌷</p>
+      <div class="welcome-date" id="welcomeDate"></div>
+    </div>
+
+    <!-- 統計 -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="statSessions">12</div>
+        <div class="stat-label">今月のセッション</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statStreak">28</div>
+        <div class="stat-label">継続日数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statCalories">4,800</div>
+        <div class="stat-label">消費カロリー(kcal)</div>
+      </div>
+    </div>
+
+    <!-- タブナビ -->
+    <div class="dash-tabs">
+      <button class="dash-tab active" onclick="switchDashTab('overview')">📋 概要</button>
+      <button class="dash-tab" onclick="switchDashTab('training')">🏋️‍♀️ トレーニング</button>
+      <button class="dash-tab" onclick="switchDashTab('plan')">💎 プラン</button>
+      <button class="dash-tab" onclick="switchDashTab('photos')">📸 フォトギャラリー</button>
+    </div>
+
+    <!-- ===== 概要タブ ===== -->
+    <div id="tab-overview" class="tab-content active">
+      <div class="grid-2">
+        <!-- 会員情報カード -->
+        <div class="card">
+          <div class="card-header">
+            <h3>👤 会員情報</h3>
+            <span id="memberPlanBadge" class="plan-badge plan-premium">プレミアム</span>
+          </div>
+          <div class="card-body">
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="label">会員ID</div>
+                <div class="value" id="infoId">BF001</div>
+              </div>
+              <div class="info-item">
+                <div class="label">お名前</div>
+                <div class="value" id="infoName">山田 花子</div>
+              </div>
+              <div class="info-item">
+                <div class="label">メール</div>
+                <div class="value" id="infoEmail">hanako@example.com</div>
+              </div>
+              <div class="info-item">
+                <div class="label">電話番号</div>
+                <div class="value" id="infoPhone">090-1234-5678</div>
+              </div>
+              <div class="info-item">
+                <div class="label">入会日</div>
+                <div class="value" id="infoJoinDate">2024年4月1日</div>
+              </div>
+              <div class="info-item">
+                <div class="label">コース</div>
+                <div class="value" id="infoCourse">ボディメイクコース</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 次回セッション & お知らせ -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📅 スケジュール</h3>
+          </div>
+          <div class="card-body">
+            <div class="next-session">
+              <div class="next-session-icon">🧘‍♀️</div>
+              <div class="next-session-info">
+                <h4>次回セッション</h4>
+                <p id="nextSession">4月5日（土）10:00〜 ヨガ＆ストレッチ</p>
+              </div>
+            </div>
+            <div style="margin-top:1.5rem;">
+              <div class="section-title">📢 お知らせ</div>
+              <div style="font-size:0.85rem; color:var(--text-light); line-height:2;">
+                <p>🌸 春のキャンペーン実施中！お友達紹介で1セッション無料</p>
+                <p>🧴 新しいプロテインスムージーがメニューに追加されました</p>
+                <p>📍 5月よりスタジオBがリニューアルオープン予定</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== トレーニングタブ ===== -->
+    <div id="tab-training" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h3>🏋️‍♀️ トレーニングメニュー</h3>
+          <span style="font-size:0.8rem; color:var(--text-light);" id="trainingCourse">ボディメイクコース</span>
+        </div>
+        <div class="card-body">
+          <div id="trainingList" class="training-list">
+            <!-- JS で描画 -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== プランタブ ===== -->
+    <div id="tab-plan" class="tab-content">
+      <div class="grid-3">
+        <div class="card" id="planStandard">
+          <div class="card-body plan-card">
+            <div class="plan-name">Standard</div>
+            <p style="font-size:0.8rem; color:var(--text-light);">スタンダード</p>
+            <div class="plan-price">¥29,800<span>/月</span></div>
+            <ul class="plan-features">
+              <li>月4回のパーソナルセッション</li>
+              <li>カウンセリング（月1回）</li>
+              <li>食事アドバイスシート</li>
+              <li>ウェア・タオルレンタル</li>
+              <li>プロテインドリンク1杯</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" id="planPremium">
+          <div class="card-body plan-card" style="border: 2px solid var(--gold); border-radius: var(--radius);">
+            <div style="color:var(--gold); font-size:0.75rem; font-weight:600; margin-bottom:0.5rem;">★ おすすめ</div>
+            <div class="plan-name">Premium</div>
+            <p style="font-size:0.8rem; color:var(--text-light);">プレミアム</p>
+            <div class="plan-price">¥49,800<span>/月</span></div>
+            <ul class="plan-features">
+              <li>月8回のパーソナルセッション</li>
+              <li>カウンセリング（月2回）</li>
+              <li>オーダーメイド食事プラン</li>
+              <li>ウェア・タオルレンタル</li>
+              <li>プロテインドリンク飲み放題</li>
+              <li>ボディケアマッサージ（月1回）</li>
+              <li>InBody測定（月1回）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" id="planVip">
+          <div class="card-body plan-card">
+            <div class="plan-name">VIP</div>
+            <p style="font-size:0.8rem; color:var(--text-light);">VIPプラン</p>
+            <div class="plan-price">¥79,800<span>/月</span></div>
+            <ul class="plan-features">
+              <li>通い放題（予約優先制）</li>
+              <li>専属トレーナー指名</li>
+              <li>完全オーダーメイドプログラム</li>
+              <li>栄養士による食事管理</li>
+              <li>全アメニティ利用無料</li>
+              <li>ボディケアマッサージ（月2回）</li>
+              <li>InBody測定（月2回）</li>
+              <li>ゲスト同伴1名無料</li>
+              <li>優先キャンセル枠</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div id="currentPlanNote" style="text-align:center; margin-top:1.5rem; font-size:0.85rem; color:var(--primary-dark); font-weight:500;"></div>
+    </div>
+
+    <!-- ===== フォトギャラリータブ ===== -->
+    <div id="tab-photos" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <h3>📸 トレーニングフォト</h3>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('photoUpload').click()">＋ アップロード</button>
+          <input type="file" id="photoUpload" class="hidden" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+        </div>
+        <div class="card-body">
+          <div id="photoGallery" class="photo-gallery">
+            <!-- JS で描画 -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== ライトボックス ==================== -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+// ==================================================
+// デモ用会員データ
+// ==================================================
+const DEMO_MEMBERS = {
+  "BF001": {
+    password: "bloom2024",
+    name: "山田 花子",
+    firstName: "花子",
+    email: "hanako@example.com",
+    phone: "090-1234-5678",
+    joinDate: "2024年4月1日",
+    course: "body_make",
+    courseName: "ボディメイクコース",
+    plan: "premium",
+    planName: "プレミアム",
+    sessions: 12,
+    streak: 28,
+    calories: "4,800",
+    nextSession: "4月5日（土）10:00〜 ヨガ＆ストレッチ",
+    training: [
+      { name: "ヒップスラスト", desc: "美尻メイクの基本種目", type: "strength", icon: "🍑", duration: "15分", sets: "3セット×12回" },
+      { name: "ワイドスクワット", desc: "内もも引き締め＆ヒップアップ", type: "strength", icon: "🦵", duration: "15分", sets: "3セット×15回" },
+      { name: "ラットプルダウン", desc: "背中を鍛えて美姿勢に", type: "strength", icon: "💪", duration: "10分", sets: "3セット×12回" },
+      { name: "プランクバリエーション", desc: "体幹強化＆くびれメイク", type: "cardio", icon: "🧘‍♀️", duration: "10分", sets: "30秒×5セット" },
+      { name: "有酸素インターバル", desc: "脂肪燃焼に効果的な HIIT", type: "cardio", icon: "🏃‍♀️", duration: "15分", sets: "20秒ON/10秒OFF×8" },
+      { name: "ストレッチ＆クールダウン", desc: "柔軟性を高めて回復を促進", type: "stretch", icon: "🌿", duration: "10分", sets: "全身ストレッチ" }
+    ],
+    photos: [
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23E8CFC4' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E🏋️‍♀️%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%23A6725C'%3ESession 1%3C/text%3E%3C/svg%3E", date: "2024/03/05" },
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23F5E6DD' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E🧘‍♀️%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%23A6725C'%3ESession 2%3C/text%3E%3C/svg%3E", date: "2024/03/12" },
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23EDE4DE' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E💪%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%23A6725C'%3ESession 3%3C/text%3E%3C/svg%3E", date: "2024/03/19" },
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23D5E8DD' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E🌸%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%23A6725C'%3ESession 4%3C/text%3E%3C/svg%3E", date: "2024/03/26" }
+    ]
+  },
+  "BF002": {
+    password: "sakura2024",
+    name: "佐藤 さくら",
+    firstName: "さくら",
+    email: "sakura@example.com",
+    phone: "080-9876-5432",
+    joinDate: "2024年2月15日",
+    course: "bridal",
+    courseName: "ブライダルコース",
+    plan: "vip",
+    planName: "VIP",
+    sessions: 18,
+    streak: 45,
+    calories: "7,200",
+    nextSession: "4月3日（木）14:00〜 ブライダルボディメイク",
+    training: [
+      { name: "デコルテ美ラインエクサ", desc: "ドレス映えする鎖骨周りを美しく", type: "strength", icon: "✨", duration: "15分", sets: "3セット×10回" },
+      { name: "二の腕シェイプ", desc: "ノースリーブが映える引き締めに", type: "strength", icon: "💪", duration: "12分", sets: "3セット×15回" },
+      { name: "背中美ラインメイク", desc: "バックスタイルを美しく魅せる", type: "strength", icon: "🦢", duration: "15分", sets: "3セット×12回" },
+      { name: "くびれメイクツイスト", desc: "ウエストラインを整える", type: "cardio", icon: "🌀", duration: "10分", sets: "左右各20回×3セット" },
+      { name: "ピラティス", desc: "全身の姿勢バランスを整える", type: "pilates", icon: "🧘‍♀️", duration: "20分", sets: "インストラクター指導" },
+      { name: "リラックスストレッチ", desc: "挙式に向けた心身のケア", type: "stretch", icon: "🌿", duration: "10分", sets: "呼吸法＋ストレッチ" }
+    ],
+    photos: [
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23E8D5F5' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E👰%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%236B2FA0'%3EBridal Session%3C/text%3E%3C/svg%3E", date: "2024/03/01" },
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23F0E8FD' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E🦢%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%236B2FA0'%3EPosture Fix%3C/text%3E%3C/svg%3E", date: "2024/03/15" }
+    ]
+  },
+  "BF003": {
+    password: "hinata2024",
+    name: "鈴木 ひなた",
+    firstName: "ひなた",
+    email: "hinata@example.com",
+    phone: "070-5555-1234",
+    joinDate: "2024年1月10日",
+    course: "beauty_basic",
+    courseName: "ビューティーベーシック",
+    plan: "standard",
+    planName: "スタンダード",
+    sessions: 4,
+    streak: 14,
+    calories: "1,600",
+    nextSession: "4月6日（日）11:00〜 ベーシックトレーニング",
+    training: [
+      { name: "スクワット基礎", desc: "正しいフォームで下半身強化", type: "strength", icon: "🦵", duration: "10分", sets: "3セット×10回" },
+      { name: "腹筋トレーニング", desc: "ぽっこりお腹解消メニュー", type: "strength", icon: "🔥", duration: "10分", sets: "3セット×15回" },
+      { name: "軽めの有酸素運動", desc: "ウォーキング＆ステップ", type: "cardio", icon: "🚶‍♀️", duration: "20分", sets: "心拍数管理" },
+      { name: "ストレッチ", desc: "全身の柔軟性向上", type: "stretch", icon: "🌿", duration: "15分", sets: "全身ストレッチ" }
+    ],
+    photos: [
+      { url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23E8F4FD' width='300' height='300'/%3E%3Ctext x='150' y='150' text-anchor='middle' dy='.3em' font-size='60'%3E🌱%3C/text%3E%3Ctext x='150' y='200' text-anchor='middle' font-size='14' fill='%23396B8A'%3EFirst Day%3C/text%3E%3C/svg%3E", date: "2024/01/10" }
+    ]
+  }
+};
+
+// ==================================================
+// 状態管理
+// ==================================================
+let currentUser = null;
+let regPhotos = [];
+
+// ==================================================
+// ログインタブ切替
+// ==================================================
+function switchLoginTab(tab) {
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+
+  if (tab === 'login') {
+    document.getElementById('loginForm').classList.remove('hidden');
+    document.getElementById('registerForm').classList.add('hidden');
+  } else {
+    document.getElementById('loginForm').classList.add('hidden');
+    document.getElementById('registerForm').classList.remove('hidden');
+  }
+}
+
+// ==================================================
+// ログイン処理
+// ==================================================
+function doLogin() {
+  const id = document.getElementById('loginId').value.trim().toUpperCase();
+  const pass = document.getElementById('loginPass').value;
+  const errorEl = document.getElementById('loginError');
+
+  // ローカルストレージの登録ユーザーもチェック
+  let member = DEMO_MEMBERS[id];
+  if (!member) {
+    const stored = localStorage.getItem('bf_member_' + id);
+    if (stored) {
+      member = JSON.parse(stored);
+    }
+  }
+
+  if (member && member.password === pass) {
+    errorEl.classList.remove('show');
+    currentUser = { id, ...member };
+    showDashboard();
+  } else {
+    errorEl.classList.add('show');
+    setTimeout(() => errorEl.classList.remove('show'), 3000);
+  }
+}
+
+// Enter キー対応
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const loginScreen = document.getElementById('loginScreen');
+    if (loginScreen.classList.contains('active')) {
+      if (!document.getElementById('loginForm').classList.contains('hidden')) {
+        doLogin();
+      }
+    }
+  }
+});
+
+// ==================================================
+// 新規登録処理（デモ：localStorageに保存）
+// ==================================================
+function doRegister() {
+  const lastName = document.getElementById('regLastName').value.trim();
+  const firstName = document.getElementById('regFirstName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const course = document.getElementById('regCourse').value;
+  const plan = document.getElementById('regPlan').value;
+  const errorEl = document.getElementById('registerError');
+  const successEl = document.getElementById('registerSuccess');
+
+  // バリデーション
+  if (!lastName || !firstName || !email || !course || !plan) {
+    errorEl.textContent = '必須項目をすべてご入力ください';
+    errorEl.classList.add('show');
+    successEl.classList.remove('show');
+    setTimeout(() => errorEl.classList.remove('show'), 3000);
+    return;
+  }
+
+  const courseNames = {
+    beauty_basic: 'ビューティーベーシック',
+    body_make: 'ボディメイクコース',
+    bridal: 'ブライダルコース',
+    postnatal: '産後ケアコース',
+    anti_aging: 'アンチエイジングコース'
+  };
+
+  const planNames = { standard: 'スタンダード', premium: 'プレミアム', vip: 'VIP' };
+
+  // デフォルトトレーニング生成
+  const defaultTraining = {
+    beauty_basic: [
+      { name: "基礎スクワット", desc: "下半身全体の引き締め", type: "strength", icon: "🦵", duration: "10分", sets: "3×10回" },
+      { name: "プランク", desc: "体幹トレーニング", type: "cardio", icon: "🧘‍♀️", duration: "10分", sets: "30秒×5" },
+      { name: "ストレッチ", desc: "全身リラックス", type: "stretch", icon: "🌿", duration: "15分", sets: "全身" }
+    ],
+    body_make: [
+      { name: "ヒップスラスト", desc: "美尻トレーニング", type: "strength", icon: "🍑", duration: "15分", sets: "3×12回" },
+      { name: "ラットプル", desc: "背中の引き締め", type: "strength", icon: "💪", duration: "10分", sets: "3×12回" },
+      { name: "HIIT", desc: "高強度インターバル", type: "cardio", icon: "🏃‍♀️", duration: "15分", sets: "20秒×8" },
+      { name: "ストレッチ", desc: "クールダウン", type: "stretch", icon: "🌿", duration: "10分", sets: "全身" }
+    ],
+    bridal: [
+      { name: "二の腕シェイプ", desc: "ドレスに映える腕に", type: "strength", icon: "💪", duration: "12分", sets: "3×15回" },
+      { name: "デコルテエクサ", desc: "鎖骨周りの美ライン", type: "strength", icon: "✨", duration: "10分", sets: "3×10回" },
+      { name: "ピラティス", desc: "姿勢改善", type: "pilates", icon: "🧘‍♀️", duration: "20分", sets: "インストラクター指導" }
+    ],
+    postnatal: [
+      { name: "骨盤底筋エクサ", desc: "産後の骨盤ケア", type: "stretch", icon: "🌸", duration: "10分", sets: "3×10回" },
+      { name: "やさしい腹筋", desc: "お腹周りの回復", type: "strength", icon: "🔥", duration: "10分", sets: "3×8回" },
+      { name: "リラックスヨガ", desc: "心身のリカバリー", type: "yoga", icon: "🧘‍♀️", duration: "20分", sets: "フリー" }
+    ],
+    anti_aging: [
+      { name: "自重スクワット", desc: "筋力維持と代謝アップ", type: "strength", icon: "🦵", duration: "10分", sets: "3×12回" },
+      { name: "バランストレーニング", desc: "体幹と柔軟性向上", type: "cardio", icon: "⚖️", duration: "15分", sets: "各種" },
+      { name: "ストレッチ", desc: "関節の可動域改善", type: "stretch", icon: "🌿", duration: "15分", sets: "全身" }
+    ]
+  };
+
+  // ID生成
+  const newId = 'BF' + String(100 + Math.floor(Math.random() * 900));
+  const newPass = firstName.toLowerCase() + '2024';
+
+  const now = new Date();
+  const joinDate = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+
+  const member = {
+    password: newPass,
+    name: lastName + ' ' + firstName,
+    firstName: firstName,
+    email: email,
+    phone: phone || '未登録',
+    joinDate: joinDate,
+    course: course,
+    courseName: courseNames[course],
+    plan: plan,
+    planName: planNames[plan],
+    sessions: 0,
+    streak: 0,
+    calories: "0",
+    nextSession: "まだ予約がありません",
+    training: defaultTraining[course] || defaultTraining['beauty_basic'],
+    photos: regPhotos.map((p, i) => ({ url: p, date: now.toISOString().slice(0, 10).replace(/-/g, '/') }))
+  };
+
+  // localStorageに保存
+  localStorage.setItem('bf_member_' + newId, JSON.stringify(member));
+
+  errorEl.classList.remove('show');
+  successEl.innerHTML = `
+    ✅ 登録が完了しました！<br>
+    <strong>会員ID: ${newId}</strong><br>
+    <strong>パスワード: ${newPass}</strong><br>
+    <span style="font-size:0.75rem;">この情報を控えてログインしてください</span>
+  `;
+  successEl.classList.add('show');
+
+  // フォームリセット
+  regPhotos = [];
+  document.getElementById('regPhotoPreview').innerHTML = '';
+  document.getElementById('regLastName').value = '';
+  document.getElementById('regFirstName').value = '';
+  document.getElementById('regEmail').value = '';
+  document.getElementById('regPhone').value = '';
+  document.getElementById('regCourse').value = '';
+  document.getElementById('regPlan').value = '';
+  document.getElementById('regNote').value = '';
+}
+
+// ==================================================
+// 新規登録 画像アップロード
+// ==================================================
+function handleRegUpload(e) {
+  const files = Array.from(e.target.files);
+  const preview = document.getElementById('regPhotoPreview');
+
+  files.forEach(file => {
+    if (file.size > 2 * 1024 * 1024) { // 2MB制限
+      alert('画像は2MB以下を選択してください: ' + file.name);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      regPhotos.push(ev.target.result);
+      const div = document.createElement('div');
+      div.className = 'upload-preview-item';
+      const idx = regPhotos.length - 1;
+      div.innerHTML = `
+        <img src="${ev.target.result}" alt="preview">
+        <button class="remove-btn" onclick="removeRegPhoto(${idx}, this)">×</button>
+      `;
+      preview.appendChild(div);
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+function removeRegPhoto(idx, btn) {
+  regPhotos[idx] = null;
+  btn.parentElement.remove();
+}
+
+// ==================================================
+// ダッシュボード表示
+// ==================================================
+function showDashboard() {
+  document.getElementById('loginScreen').classList.remove('active');
+  document.getElementById('dashboardScreen').classList.add('active');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  document.getElementById('headerUserName').classList.remove('hidden');
+  document.getElementById('headerUserName').textContent = currentUser.firstName + 'さん';
+
+  // ウェルカム
+  document.getElementById('welcomeName').textContent = `Welcome, ${currentUser.firstName}さん`;
+  const now = new Date();
+  const days = ['日','月','火','水','木','金','土'];
+  document.getElementById('welcomeDate').textContent =
+    `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
+
+  // 統計
+  document.getElementById('statSessions').textContent = currentUser.sessions;
+  document.getElementById('statStreak').textContent = currentUser.streak;
+  document.getElementById('statCalories').textContent = currentUser.calories;
+
+  // 会員情報
+  document.getElementById('infoId').textContent = currentUser.id;
+  document.getElementById('infoName').textContent = currentUser.name;
+  document.getElementById('infoEmail').textContent = currentUser.email;
+  document.getElementById('infoPhone').textContent = currentUser.phone;
+  document.getElementById('infoJoinDate').textContent = currentUser.joinDate;
+  document.getElementById('infoCourse').textContent = currentUser.courseName;
+
+  // プランバッジ
+  const badge = document.getElementById('memberPlanBadge');
+  badge.textContent = currentUser.planName;
+  badge.className = 'plan-badge plan-' + currentUser.plan;
+
+  // 次回セッション
+  document.getElementById('nextSession').textContent = currentUser.nextSession;
+
+  // トレーニング
+  renderTraining();
+
+  // プラン表示
+  document.getElementById('currentPlanNote').textContent =
+    `✨ 現在のご契約：${currentUser.planName}プラン`;
+
+  // 現プランをハイライト
+  ['Standard', 'Premium', 'Vip'].forEach(p => {
+    const el = document.getElementById('plan' + p);
+    if (p.toLowerCase() === currentUser.plan ||
+        (p === 'Vip' && currentUser.plan === 'vip')) {
+      el.style.outline = '3px solid var(--primary)';
+      el.style.outlineOffset = '-1px';
+    } else {
+      el.style.outline = 'none';
+    }
+  });
+
+  // フォトギャラリー
+  renderPhotos();
+
+  // コース名をトレーニングタブに表示
+  document.getElementById('trainingCourse').textContent = currentUser.courseName;
+}
+
+// ==================================================
+// トレーニング描画
+// ==================================================
+function renderTraining() {
+  const list = document.getElementById('trainingList');
+  list.innerHTML = '';
+
+  currentUser.training.forEach(t => {
+    list.innerHTML += `
+      <div class="training-item">
+        <div class="training-icon ${t.type}">${t.icon}</div>
+        <div class="training-detail">
+          <h4>${t.name}</h4>
+          <p>${t.desc}</p>
+        </div>
+        <div class="training-meta">
+          <div class="duration">${t.duration}</div>
+          <div>${t.sets}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// ==================================================
+// フォトギャラリー描画
+// ==================================================
+function renderPhotos() {
+  const gallery = document.getElementById('photoGallery');
+
+  // localStorageから追加写真も取得
+  const storedPhotos = JSON.parse(localStorage.getItem('bf_photos_' + currentUser.id) || '[]');
+  const allPhotos = [...currentUser.photos, ...storedPhotos];
+
+  if (allPhotos.length === 0) {
+    gallery.innerHTML = `
+      <div class="photo-placeholder" style="grid-column: 1/-1; padding: 3rem;">
+        <span class="icon">📷</span>
+        まだ写真がありません<br>「＋ アップロード」から追加できます
+      </div>
+    `;
+    return;
+  }
+
+  gallery.innerHTML = '';
+  allPhotos.forEach((photo, idx) => {
+    gallery.innerHTML += `
+      <div class="photo-item" onclick="openLightbox('${photo.url}')">
+        <img src="${photo.url}" alt="Training photo ${idx + 1}" loading="lazy">
+        <div class="photo-date">${photo.date}</div>
+      </div>
+    `;
+  });
+}
+
+// ==================================================
+// 写真アップロード（ダッシュボード内）
+// ==================================================
+function handlePhotoUpload(e) {
+  const files = Array.from(e.target.files);
+  const storedPhotos = JSON.parse(localStorage.getItem('bf_photos_' + currentUser.id) || '[]');
+  const now = new Date();
+  const dateStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+
+  let loaded = 0;
+  files.forEach(file => {
+    if (file.size > 2 * 1024 * 1024) {
+      alert('画像は2MB以下を選択してください: ' + file.name);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      storedPhotos.push({ url: ev.target.result, date: dateStr });
+      loaded++;
+      if (loaded === files.length) {
+        try {
+          localStorage.setItem('bf_photos_' + currentUser.id, JSON.stringify(storedPhotos));
+        } catch(err) {
+          alert('ストレージ容量を超えました。画像を小さくしてお試しください。');
+        }
+        renderPhotos();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+}
+
+// ==================================================
+// ライトボックス
+// ==================================================
+function openLightbox(url) {
+  document.getElementById('lightboxImg').src = url;
+  document.getElementById('lightbox').classList.add('active');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+// ==================================================
+// ダッシュボードタブ切替
+// ==================================================
+function switchDashTab(tab) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  event.target.closest('.dash-tab').classList.add('active');
+
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ==================================================
+// ログアウト
+// ==================================================
+function logout() {
+  currentUser = null;
+  document.getElementById('dashboardScreen').classList.remove('active');
+  document.getElementById('loginScreen').classList.add('active');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  document.getElementById('headerUserName').classList.add('hidden');
+  document.getElementById('loginId').value = '';
+  document.getElementById('loginPass').value = '';
+
+  // タブリセット
+  document.querySelectorAll('.dash-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === 0);
+  });
+  document.querySelectorAll('.tab-content').forEach((c, i) => {
+    c.classList.toggle('active', i === 0);
+  });
+}
+</script>
+
+</body>
+</html>
